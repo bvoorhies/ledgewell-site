@@ -102,6 +102,28 @@ h2{font-weight:500;font-size:clamp(32px,3.9vw,46px);line-height:1.08;letter-spac
 .svc{display:flex;flex-direction:column;gap:14px;padding:18px;background:var(--soft);border-radius:26px}
 .svc p{margin-top:4px;color:var(--muted);font-size:13.500px;line-height:1.42}
 .svc-tall{grid-row:span 2}
+.svc-web{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.5fr;gap:24px;align-items:center}
+.svc-web p{max-width:40ch}
+.mock{position:relative;width:100%;min-width:0;max-width:540px;padding:0 34px 26px 0}
+.site{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.09)}
+.site-bar{display:flex;align-items:center;gap:5px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:10.5px;color:var(--muted)}
+.site-bar i{width:7px;height:7px;border-radius:50%;background:#d0d0cd}
+.site-bar span{margin-left:8px}
+.site-nav{display:flex;align-items:center;gap:12px;padding:9px 14px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.site-nav b{margin-right:auto;font-weight:600;font-size:12px;color:var(--ink)}
+.site-nav em{padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff;font-style:normal}
+.site-hero{position:relative;display:grid;justify-items:center;align-content:start;gap:9px;height:204px;padding:20px 12px 0;text-align:center;background:linear-gradient(170deg,#c9dcff,#e6dcff 45%,#ffe3ee 72%,#fff1cf)}
+.site-hero b{font-weight:500;font-size:20px;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.site-hero svg{position:absolute;left:0;bottom:0;width:100%;height:104px}
+.site-btn{padding:6px 13px;border-radius:999px;background:var(--ink);color:#fff;font-size:11.5px}
+.site-links{display:grid;grid-template-columns:repeat(3,1fr);padding:11px 60px 12px 8px;text-align:center;font-size:11px}
+.phone{position:absolute;right:0;bottom:0;width:112px;border:4px solid #111;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.phone .site-hero{height:142px;gap:7px;padding:16px 8px 0}
+.phone .site-hero b{font-size:12.5px}
+.phone .site-hero svg{height:58px}
+.phone .site-btn{padding:4px 9px;font-size:9.5px}
+.phone-chat{padding:8px 7px 10px}
+.phone-chat span{display:block;padding:5px 7px;border-radius:9px;background:var(--soft);font-size:9.5px;line-height:1.25}
 .chat .chip{justify-self:end}
 .svc-tall .chat{max-width:360px;font-size:15px;gap:10px}
 .talk>*{animation:talk1 10s ease infinite}
@@ -221,6 +243,10 @@ footer{position:relative;padding:60px 0 26px;font-size:14px;color:#cfcfcf}
 @media (max-width:720px){
   .why-grid,.bento,.plans{grid-template-columns:1fr}
   .svc-tall,.promo{grid-column:auto}
+  .svc-web{grid-template-columns:minmax(0,1fr);gap:14px}
+  .site-nav span{display:none}
+  .site-links{grid-template-columns:1fr 1fr;padding-right:84px}
+  .site-links span:last-child{display:none}
   .steps::before,.fill{left:30px}
   .step{grid-template-columns:24px 1fr;padding:12px;gap:12px}
   .dot{grid-column:1;grid-row:1;justify-self:center}
@@ -309,7 +335,7 @@ footer{position:relative;padding:60px 0 26px;font-size:14px;color:#cfcfcf}
 
   <section id="services" style="padding-bottom:clamp(70px,12vh,120px)">
     <div class="wrap">
-      <div class="head"><span class="tag">Services</span><h2>Our AI Services</h2><p class="lede">Reply to every lead, on your website and by text, and book more appointments.</p></div>
+      <div class="head"><span class="tag">Services</span><h2>Our Services</h2><p class="lede">Reply to every lead, on your website and by text, and book more appointments.</p></div>
       <div class="bento">
         <article class="svc svc-tall">
           <div><h3>Website chat assistant</h3><p>A chat on your website answers visitors' questions and books them into your calendar, 24/7.</p></div>
@@ -356,6 +382,23 @@ footer{position:relative;padding:60px 0 26px;font-size:14px;color:#cfcfcf}
             </svg>
           </div>
         </article>
+        <article class="svc svc-web">
+          <div><h3>Website design</h3><p>We build you a clean, modern website that looks right on every phone and makes it easy for customers to call, chat or book.</p></div>
+          <div class="demo">
+            <div class="mock" role="img" aria-label="Example of a roofing company website shown on a computer and a phone">
+              <div class="site">
+                <div class="site-bar"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+                <div class="site-nav"><b>Your Business</b><span>Services</span><span>Our work</span><em>Call now</em></div>
+                <div class="site-hero"><b>A roof you can count on</b><span class="site-btn">Get an estimate</span><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#8f8f97" d="M0 120V84l46-30 46 30v36zM318 120V80l44-30 38 26v44z"/><path fill="#f7f7f5" d="M150 120V72h150v48z"/><path fill="#1b1b1d" d="M132 78 225 18l93 60h-22l-71-45-71 45z"/><path fill="#3a3a3e" d="M154 78l71-45 71 45z"/><path fill="#1b1b1d" d="M212 120V92h26v28z"/><path fill="#ffe9a8" d="M168 88h26v18h-26zM256 88h26v18h-26z"/></svg></div>
+                <div class="site-links"><span>Roof repair</span><span>New roofs</span><span>Inspections</span></div>
+              </div>
+              <div class="phone">
+                <div class="site-hero"><b>A roof you can count on</b><span class="site-btn">Call now</span><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#8f8f97" d="M0 120V84l46-30 46 30v36zM318 120V80l44-30 38 26v44z"/><path fill="#f7f7f5" d="M150 120V72h150v48z"/><path fill="#1b1b1d" d="M132 78 225 18l93 60h-22l-71-45-71 45z"/><path fill="#3a3a3e" d="M154 78l71-45 71 45z"/><path fill="#1b1b1d" d="M212 120V92h26v28z"/><path fill="#ffe9a8" d="M168 88h26v18h-26zM256 88h26v18h-26z"/></svg></div>
+                <div class="phone-chat"><span>Hi! Need a roof estimate?</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
         <div class="promo">
           <div class="promo-card holo"><h3>See it work on your business</h3><p>We'll build a free sample with your company name and show you how it replies to a real lead.</p><a class="btn btn-dark" href="#contact">Get a free sample <span class="arrow" aria-hidden="true">→</span></a></div>
         </div>
@@ -393,7 +436,7 @@ footer{position:relative;padding:60px 0 26px;font-size:14px;color:#cfcfcf}
     <div class="wrap">
       <div class="head"><span class="tag">Pricing</span><h2>Built for Every Stage</h2><p class="lede">Simple pricing, set up for your business.</p></div>
       <div class="plans">
-        <article class="plan best"><span class="plan-ico" aria-hidden="true"></span><h3>Custom pricing</h3><p>Pricing depends on your business and how many leads you get. Book a call and we'll give you a clear number.</p><ul><li>Instant lead replies</li><li>Website chat assistant</li><li>Appointment booking</li><li>Follow-up on quiet leads</li><li>Missed-call text-back</li><li>Setup done for you</li></ul><a class="btn btn-dark" href="#contact">Book a call</a></article>
+        <article class="plan best"><span class="plan-ico" aria-hidden="true"></span><h3>Custom pricing</h3><p>Pricing depends on your business and how many leads you get. Book a call and we'll give you a clear number.</p><ul><li>Instant lead replies</li><li>Website chat assistant</li><li>Appointment booking</li><li>Follow-up on quiet leads</li><li>Missed-call text-back</li><li>Website design</li><li>Setup done for you</li></ul><a class="btn btn-dark" href="#contact">Book a call</a></article>
       </div>
       <div class="banner holo"><i class="avatar" aria-hidden="true" style="display:block"></i><h3>Not sure what you need?</h3><p>Tell us about your business and we'll show you the best fit.</p><a class="btn btn-dark" href="#contact">Get a free sample <span class="arrow" aria-hidden="true">→</span></a></div>
     </div>
@@ -405,6 +448,7 @@ footer{position:relative;padding:60px 0 26px;font-size:14px;color:#cfcfcf}
         <div class="head"><span class="tag">Questions</span><h2>Common Questions</h2></div>
         <div class="faq">
           <details name="faq"><summary>Can it answer questions on my website?</summary><p>Yes. A chat assistant on your website answers common questions, collects the customer's details, and books the appointment.</p></details>
+          <details name="faq"><summary>Can you build my website too?</summary><p>Yes. We can design and build a website for your business and set up the chat assistant on it.</p></details>
           <details name="faq"><summary>Will it sound like a robot?</summary><p>No. Replies are short, friendly and written in your business's voice.</p></details>
           <details name="faq"><summary>What if a customer wants a real person?</summary><p>The AI can pass the conversation to you or your team at any time.</p></details>
           <details name="faq"><summary>Do I need to change my phone number?</summary><p>No. We set it up to work with the number your customers already know.</p></details>
